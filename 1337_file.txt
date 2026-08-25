@@ -24,13 +24,25 @@ ping $host
 openssl rand -hex 6 | sed 's/\(..\)/\1:/g; s/.$//'
 sudo ifconfig en0 ether  <MAC address>
 
+# Docker setup (Docker, Share)
+docker run --rm -it -v "$PWD":/share debian:latest
+
 # Kali terminal setup (podman, docker)
+<<<<<<< HEAD
 apt install proxychains4 torsocks nmap metasploit-framework sqlmap links neovim tor curl golang fish
 proxychains -q fish
 curl https://www.get-my-ip.info/api/ip
+=======
+apt update
+apt install proxychains4 tor curl fish neovim links
+apt install nmap metasploit-framework sqlmap
+apt install git golang
+>>>>>>> 2962b28 (update)
 
-# Micro editor setup
-apt install micro git bash-completion
+# Setup Shell
+service tor start
+proxychains4 -q fish
+curl https://api.ipify.org
 
 Config in ~/.config/micro/settings.json
 {
@@ -39,6 +51,10 @@ Config in ~/.config/micro/settings.json
     "lsp.ignoreMessages": "E501",
     "lsp.server": "python=pylsp"
 }
+
+# Subfinder, Nuclei
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 
 # Linux User Rights (linux, user, rights):
 Owner - Group - Other
@@ -96,13 +112,6 @@ nc -lvnp 1337
 
 pip3 install pwncat-cs
 python3 -m pwncat :1337
-
-# TOR setup (tor, vpn)
-You can actually use tor from "tor browser" with proxychains-ng:
-Config `proxychains.conf` by changing the last line from `socks4` 
-to `socks5  127.0.0.1 9150`.
-
-Check working TOR with `proxychains4 curl https://www.get-my-ip.info/api/ip`
 
 # IMAP (imap, pop3, TSL)
 openssl s_client -connect 10.129.14.128:imaps
